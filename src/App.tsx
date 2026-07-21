@@ -1357,16 +1357,18 @@ export default function App() {
           {navTabs.map((tab) => {
             const isActive = activeTab === tab.id;
             return (
-              <button
+              <motion.button
                 key={tab.id}
                 id={`nav-tab-btn-${tab.id}`}
+                whileTap={{ scale: 0.88 }}
+                transition={{ type: "spring", stiffness: 400, damping: 25 }}
                 onClick={() => {
                   setActiveTab(tab.id);
                   if (tab.id === 'messages') {
                     setActiveChatUserId(null);
                   }
                 }}
-                className={`flex flex-col items-center gap-1 transition-all duration-200 relative py-1 px-4 min-w-[76px] min-h-[44px] justify-center shrink-0 snap-center ${
+                className={`flex flex-col items-center gap-1 transition-all duration-150 relative py-1 px-4 min-w-[76px] min-h-[44px] justify-center shrink-0 snap-center cursor-pointer active:scale-90 active:opacity-85 ${
                   isActive ? 'text-[#00D9FF] scale-105 font-black' : 'text-[#8B93C7] hover:text-white'
                 }`}
               >
@@ -1384,7 +1386,7 @@ export default function App() {
                 {tab.id === 'notifications' && notifications.length > 0 && (
                   <span className="absolute top-1.5 right-6 w-2 h-2 bg-[#FF2D78] rounded-full animate-ping" />
                 )}
-              </button>
+              </motion.button>
             );
           })}
         </div>

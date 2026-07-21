@@ -5,15 +5,19 @@ interface ChatIconProps extends React.ImgHTMLAttributes<HTMLImageElement> {
   className?: string;
 }
 
-export default function ChatIcon({ className, ...props }: ChatIconProps) {
+export default function ChatIcon({ className = '', ...props }: ChatIconProps) {
+  const hasSize = /\b(w-\d+|h-\d+|size-\d+|w-\[|h-\[)/.test(className);
+  const sizeClasses = hasSize ? '' : 'w-5 h-5';
+
   return (
     <img 
       src={chatPeopleImg} 
       alt="Chat" 
       referrerPolicy="no-referrer"
-      className={className || "w-5 h-5 object-cover rounded-full inline-block shrink-0"} 
+      className={`object-cover rounded-md shrink-0 inline-block align-middle aspect-square ${sizeClasses} ${className}`.trim()} 
       {...props}
     />
   );
 }
+
 
