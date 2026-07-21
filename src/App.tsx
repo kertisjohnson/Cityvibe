@@ -21,7 +21,7 @@ import LiveStream from './components/LiveStream';
 import UserProfileModal from './components/UserProfileModal';
 import UnreadMessagesModal from './components/UnreadMessagesModal';
 import BudgetTracker from './components/BudgetTracker';
-import LipsIcon from './components/LipsIcon';
+import ChatIcon from './components/ChatIcon';
 import { 
   saveUserProfile, 
   getUserProfile, 
@@ -840,7 +840,7 @@ export default function App() {
   // 6. Navigation Tabs
   const navTabs = [
     { id: 'feed', label: 'Feed', icon: <Home className="w-5 h-5" /> },
-    { id: 'messages', label: 'Chat', icon: <LipsIcon className="w-5 h-5" /> },
+    { id: 'messages', label: 'Chat', icon: <ChatIcon className="w-5 h-5" /> },
     { id: 'confessions', label: 'Confessions', icon: <Lock className="w-5 h-5" /> },
     { id: 'discover', label: 'Discover', icon: <Compass className="w-5 h-5" /> },
     { id: 'status', label: 'Status', icon: <Trophy className="w-5 h-5" /> },
