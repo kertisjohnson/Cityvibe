@@ -1,0 +1,6 @@
+{
+  "name": "City Vibe",
+  "description": "A hyper-local community social network with gamified daily rewards, leaderboards, and real-time interaction.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

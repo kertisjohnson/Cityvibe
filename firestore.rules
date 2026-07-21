@@ -1,0 +1,53 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Allow reading and writing user documents and their subcollections
+    match /users/{userId} {
+      allow read, write: if true;
+      
+      match /notifications/{notifId} {
+        allow read, write: if true;
+      }
+    }
+    
+    // Allow reading and writing posts
+    match /posts/{postId} {
+      allow read, write: if true;
+    }
+    
+    // Allow reading and writing comments
+    match /comments/{commentId} {
+      allow read, write: if true;
+    }
+    
+    // Allow reading and writing messages
+    match /messages/{messageId} {
+      allow read, write: if true;
+    }
+
+    // Allow reading and writing confessions
+    match /confessions/{confessionId} {
+      allow read, write: if true;
+    }
+
+    // Allow reading and writing marketplace listings
+    match /listings/{listingId} {
+      allow read, write: if true;
+    }
+
+    // Allow reading and writing trade offers
+    match /trade_offers/{offerId} {
+      allow read, write: if true;
+    }
+
+    // Allow reading and writing advertising records
+    match /ads/{adId} {
+      allow read, write: if true;
+    }
+
+    // Allow reading and writing activity and diagnostic logs
+    match /logs/{logId} {
+      allow read, write: if true;
+    }
+  }
+}
